@@ -1,0 +1,503 @@
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: #000;
+    color: #f4f4f4;
+    font-family: Arial, Helvetica, sans-serif;
+    animation: bg 2.8s forwards
+}
+
+@keyframes bg {
+    to {
+        background: #101010
+    }
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: linear-gradient(135deg, #1d1d1d, #151515);
+    border-bottom: 1px solid #3b3117;
+    padding: 18px 9%;
+    box-shadow: 0 10px 30px #000
+}
+
+.brand {
+    display: flex;
+    gap: 16px;
+    align-items: center
+}
+
+.logo,
+.icon,
+.avatar {
+    width: 76px;
+    height: 76px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #e1c240, #a87500);
+    display: grid;
+    place-items: center;
+    font-size: 38px;
+    box-shadow: inset 0 0 0 3px #68500c
+}
+
+.brand h1 {
+    margin: 0;
+    color: #e0bd2f
+}
+
+.brand p,
+section>p {
+    color: #aaa;
+    font-size: 20px;
+    margin: 4px 0
+}
+
+.stats {
+    position: absolute;
+    right: 9%;
+    top: 20px;
+    display: flex;
+    gap: 16px
+}
+
+.stats div {
+    background: #2b2618;
+    border: 1px solid #6b5716;
+    border-radius: 18px;
+    padding: 14px 26px
+}
+
+.stats span {
+    display: block;
+    color: #aaa
+}
+
+#globalSearch {
+    margin-top: 18px;
+    width: 100%;
+    padding: 14px 18px;
+    background: #191919;
+    border: 1px solid #312910;
+    color: white;
+    border-radius: 12px;
+    font-size: 18px
+}
+
+main {
+    max-width: 1520px;
+    margin: 36px auto;
+    padding: 0 24px
+}
+
+.tabs {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    background: #292929;
+    border-radius: 22px;
+    margin-bottom: 36px
+}
+
+.tabs button {
+    border: 0;
+    background: transparent;
+    color: white;
+    padding: 18px 10px;
+    border-radius: 22px;
+    font-weight: 800;
+    cursor: pointer
+}
+
+.tabs button span {
+    display: block;
+    margin-top: 5px
+}
+
+.tabs button.active,
+.tabs button:hover {
+    background: #1b1b1b;
+    box-shadow: 0 18px 40px #0008
+}
+
+.page {
+    display: none
+}
+
+.page.active {
+    display: block
+}
+
+h2 {
+    font-size: 38px;
+    margin: 0 0 8px
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 26px
+}
+
+.card,
+.panel,
+.quizbox,
+.teacher,
+.progress {
+    background: linear-gradient(145deg, #1b1b1b, #151515);
+    border: 1px solid #3b3117;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 18px 55px #0007
+}
+
+.card p,
+.panel,
+.teacher p {
+    font-size: 19px;
+    color: #aaa
+}
+
+.card button,
+.panel button,
+.quizbox button,
+.teacher button,
+.dictSearch button,
+.filters button {
+    padding: 13px 22px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #e1c240, #b77d00);
+    font-weight: 900;
+    cursor: pointer;
+    margin: 8px 8px 0 0
+}
+
+.bar {
+    height: 12px;
+    background: #4a421f;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 16px 0
+}
+
+.bar span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #f1d64b, #b47b00)
+}
+
+#opts .opt {
+    border: 1px solid #3b3117;
+    border-radius: 14px;
+    padding: 20px;
+    margin: 14px 0;
+    font-weight: 800;
+    cursor: pointer
+}
+
+#opts .opt:hover {
+    background: #282310
+}
+
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px
+}
+
+.song {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    background: #191919;
+    border: 1px solid #3b3117;
+    border-radius: 18px;
+    padding: 20px;
+    margin: 16px 0;
+    cursor: pointer
+}
+
+.song:hover {
+    border-color: #e1c240
+}
+
+.pill,
+.badge {
+    display: inline-block;
+    background: #e1c240;
+    color: #111;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-weight: 900;
+    margin: 5px
+}
+
+.movievocab span {
+    display: inline-block;
+    background: #31290f;
+    color: #e1c240;
+    border-radius: 999px;
+    padding: 7px 10px;
+    margin: 5px
+}
+
+.teacher {
+    display: flex;
+    gap: 28px;
+    align-items: center
+}
+
+.teacher input,
+.dictSearch input,
+textarea {
+    width: 100%;
+    background: #111;
+    border: 1px solid #3b3117;
+    color: white;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 18px
+}
+
+textarea {
+    min-height: 160px
+}
+
+.dictSearch {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0
+}
+
+.dictgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.word {
+    background: #191919;
+    border: 1px solid #3b3117;
+    border-radius: 12px;
+    padding: 14px
+}
+
+.word b {
+    color: #e1c240
+}
+
+.milestones {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    margin-top: 26px
+}
+
+.milestones div {
+    text-align: center;
+    background: #282828;
+    border: 1px solid #6b5716;
+    border-radius: 16px;
+    padding: 24px
+}
+
+.milestones b,
+.milestones span {
+    display: block
+}
+
+.big {
+    font-size: 44px;
+    font-weight: 900
+}
+
+.calendarItem {
+    border-left: 4px solid #e1c240;
+    padding: 10px 12px;
+    margin: 10px 0;
+    background: #121212;
+    border-radius: 8px
+}
+
+footer {
+    text-align: center;
+    color: #aaa;
+    padding: 30px;
+    border-top: 1px solid #3b3117;
+    margin-top: 60px
+}
+
+@media(max-width:900px) {
+    .stats {
+        position: static;
+        margin-top: 16px
+    }
+
+    .tabs,
+    .grid,
+    .split,
+    .milestones {
+        grid-template-columns: 1fr
+    }
+
+    .dictSearch {
+        display: block
+    }
+
+    .dictSearch button {
+        width: 100%
+    }
+}
+
+.panel p {
+    line-height: 1.75;
+    margin-bottom: 14px
+}
+
+.card {
+    cursor: default
+}
+
+.culture-card {
+    cursor: pointer;
+    transition: transform .15s ease, border-color .15s ease
+}
+
+.culture-card:hover {
+    transform: translateY(-4px);
+    border-color: #e1c240
+}
+
+#cultureInfo {
+    margin-top: 28px
+}
+
+#cultureInfo p {
+    font-size: 18px;
+    line-height: 1.75;
+    color: #d0d0d0;
+    margin: 16px 0
+}
+
+#cultureInfo h2 {
+    color: #fff;
+    margin-bottom: 18px
+}
+
+.dict-card {
+    padding: 20px;
+}
+
+.dict-word-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.english-word {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.arrow {
+    font-size: 1.8rem;
+    color: #888;
+}
+
+.spanish-word {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+.dict-category {
+    font-size: 0.95rem;
+    color: #666;
+    text-transform: capitalize;
+    margin-bottom: 15px;
+}
+
+.example-es {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-top: 15px;
+    margin-bottom: 8px;
+}
+
+.example-en {
+    font-size: 1rem;
+    color: #777;
+    font-style: italic;
+}
+
+
+.word {
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #444;
+    background: #1f1f1f;
+}
+
+.word-english {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffd54f;
+    margin-bottom: 4px;
+}
+
+.word-spanish {
+    font-size: 1rem;
+    margin-bottom: 6px;
+}
+
+.word-category {
+    font-size: 0.8rem;
+    color: #aaa;
+    text-transform: capitalize;
+}
+
+#categoryFilter {
+    padding: 13px 22px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #e1c240, #b77d00);
+    color: #111;
+    font-weight: 900;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 8px 8px 0 0;
+    min-width: 180px;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    background-image:
+        linear-gradient(90deg, #e1c240, #b77d00),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat, no-repeat;
+    background-position: center, right 14px center;
+    background-size: auto, 12px;
+
+    padding-right: 42px;
+}
+
+#categoryFilter:hover {
+    filter: brightness(1.08);
+}
+
+#categoryFilter:focus {
+    outline: none;
+}
+
+#categoryFilter option {
+    background: #1f1f1f;
+    color: #fff;
+}

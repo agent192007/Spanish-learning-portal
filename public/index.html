@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>EspañolMaster</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">🎓</div>
+      <div>
+        <h1>EspañolMaster</h1>
+        <p>Learn Spanish Your Way</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div>🔥 <b>7 Day Streak</b><span>Keep it up!</span></div>
+      <div>🏆 <b id="topPoints">1250 Points</b><span>All time</span></div>
+    </div>
+    <input id="globalSearch" placeholder="🔍 Search for words, lessons, songs, movies...">
+  </header>
+  <main>
+    <nav class="tabs">
+      <button onclick="showPage('home')" class="active">🏠<span>Home</span></button><button
+        onclick="showPage('camera')">📷<span>Camera</span></button><button
+        onclick="showPage('quiz')">🎮<span>Quizzes</span></button><button
+        onclick="showPage('songs')">🎵<span>Songs</span></button><button
+        onclick="showPage('movies')">🎬<span>Movies</span></button><button
+        onclick="showPage('teacher')">👨‍🏫<span>Teacher</span></button><button
+        onclick="showPage('rewards')">🏆<span>Rewards</span></button><button
+        onclick="showPage('diary')">▦<span>Diary</span></button><button
+        onclick="showPage('dict')">📚<span>Dict</span></button><button
+        onclick="showPage('culture')">✨<span>Culture</span></button>
+    </nav>
+
+    <section id="home" class="page active">
+      <h2>Are u ready to learn? 👋</h2>
+      <p>Choose a learning path below to continue your Spanish journey</p>
+      <div class="progress">
+        <h3>📊 Today's Progress</h3>
+        <p>You've completed 3 of 5 daily goals</p>
+        <div class="bar"><span style="width:60%"></span></div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">👑</div>
+          <h3>Learning Path</h3>
+          <p>Structured Spanish basics.</p><button onclick="showPage('teacher')">Start Learning</button>
+        </div>
+        <div class="card">
+          <div class="icon">🎯</div>
+          <h3>Practice Hub</h3>
+          <p>Take quizzes and build score.</p><button onclick="showPage('quiz')">Start Quiz</button>
+        </div>
+        <div class="card">
+          <div class="icon">🎵</div>
+          <h3>Learn with Songs</h3>
+          <p>Use music to remember words.</p><button onclick="showPage('songs')">Open Songs</button>
+        </div>
+        <div class="card">
+          <div class="icon">🎬</div>
+          <h3>Movies & Series</h3>
+          <p>Content suggestions by level.</p><button onclick="showPage('movies')">View Movies</button>
+        </div>
+        <div class="card">
+          <div class="icon">📚</div>
+          <h3>3000 Word Dictionary</h3>
+          <p>Search local Spanish words.</p><button onclick="showPage('dict')">Open Dictionary</button>
+        </div>
+        <div class="card">
+          <div class="icon">✨</div>
+          <h3>Culture Guide</h3>
+          <p>Festivals, history and slang.</p><button onclick="showPage('culture')">Explore Culture</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="page">
+      <h2>Spanish Quiz</h2>
+      <p>Test your Spanish knowledge</p>
+      <div class="quizbox">
+        <div><b id="qcat">Basics</b><span id="qnum"></span></div>
+        <div class="bar"><span id="qbar"></span></div>
+        <h2 id="qtext"></h2>
+        <div id="opts"></div>
+        <p id="feedback"></p><button onclick="nextQ()">Next Question</button><button onclick="resetQuiz()">Reset
+          Quiz</button>
+        <h3>⭐ Score: <span id="score">0</span></h3>
+      </div>
+      <div class="grid" id="quizPractice"></div>
+    </section>
+
+    <section id="songs" class="page">
+      <h2>🎵 Learn with Songs</h2>
+      <p>Spanish songs suggested for learning with vocabulary and lyrics.</p>
+      <div class="split">
+        <div>
+          <h3>Popular Songs</h3>
+          <div id="songList"></div>
+        </div>
+        <div class="panel" id="lyrics">Select a song to view lyrics and vocabulary.</div>
+      </div>
+    </section>
+
+    <section id="movies" class="page">
+      <h2>🎬 Movies & Series</h2>
+      <p>Recommended Spanish content by level with vocabulary focus.</p>
+      <div class="filters"><button onclick="renderMovies('All')">All</button><button
+          onclick="renderMovies('Movie')">Movies</button><button onclick="renderMovies('Series')">Series</button></div>
+      <div class="grid" id="movieGrid"></div>
+    </section>
+
+    <section id="teacher" class="page">
+      <h2>👨‍🏫 Teacher Portal</h2>
+      <div class="teacher">
+        <div class="avatar">👨‍🏫</div>
+        <div>
+          <h2>¡Hola! I'm Professor Carlos</h2>
+          <p>Ask a word or open lessons, quiz results and class calendar.</p><input id="ask"
+            placeholder="Ask: What is water in Spanish?"><button onclick="askTeacher()">Ask Teacher</button>
+          <p id="answer"></p>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="panel">
+          <h3>📊 Quiz Results</h3>
+          <p>Latest Score: <b id="teacherScore">0</b></p>
+          <p>Questions Attempted: <b id="teacherAttempted">0</b></p>
+          <p>Recommended: Revise weak grammar topics and retake quiz.</p>
+        </div>
+        <div class="panel">
+          <h3>📅 Class Calendar</h3>
+          <div id="calendar"></div>
+        </div>
+        <div class="panel">
+          <h3>📘 Teacher Notes</h3>
+          <ul>
+            <li>Use <b>ser</b> for identity/nationality.</li>
+            <li>Use <b>estar</b> for location/feelings.</li>
+            <li>Use <b>tener</b> for age/possession.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="rewards" class="page">
+      <h2>🏆 Rewards & Achievements</h2>
+      <div class="grid">
+        <div class="panel">
+          <h3>Total Points</h3>
+          <div class="big">🏆 <span id="rewardPoints">600</span></div>
+        </div>
+        <div class="panel">
+          <h3>🔥 Current Streak: 7 Days</h3>
+          <p>23 days until 1 Month milestone</p>
+          <div class="bar"><span style="width:23%"></span></div>
+        </div>
+      </div>
+      <div class="milestones">
+        <div>🔥<b>7</b><span>1 Week</span></div>
+        <div>♨️<b>30</b><span>1 Month</span></div>
+        <div>♨️<b>90</b><span>3 Months</span></div>
+        <div>♨️<b>180</b><span>6 Months</span></div>
+        <div>♨️<b>365</b><span>1 Year</span></div>
+      </div>
+    </section>
+
+    <section id="dict" class="page">
+      <h2>📚 Spanish Dictionary</h2>
+      <p>3000+ Spanish words and phrases.</p>
+      <div class="dictSearch">
+
+    <input
+        id="dictInput"
+        placeholder="Search English word"
+    >
+
+    <button onclick="searchDict()">
+        Search
+    </button>
+
+    <button onclick="randomWord()">
+        Random
+    </button>
+
+    <select id="categoryFilter">
+        <option value="all">
+            All Categories
+        </option>
+
+        <option value="greetings">Greetings</option>
+        <option value="personal_details">Personal Details</option>
+        <option value="nationalities">Nationalities</option>
+        <option value="numbers">Numbers</option>
+        <option value="professions">Professions</option>
+        <option value="days_of_week">Days of Week</option>
+        <option value="months">Months</option>
+        <option value="countries">Countries</option>
+        <option value="cities">Cities</option>
+        <option value="home">Home</option>
+        <option value="colors">Colors</option>
+        <option value="family">Family</option>
+        <option value="directions">Directions</option>
+        <option value="time">Time</option>
+        <option value="activities">Activities</option>
+        <option value="weather">Weather</option>
+        <option value="description">Description</option>
+        <option value="daily_routine">Daily Routine</option>
+        <option value="objects">Objects</option>
+        <option value="food_and_drinks">Food & Drinks</option>
+        <option value="restaurant">Restaurant</option>
+        <option value="university">University</option>
+        <option value="building">Building</option>
+        <option value="verbs">Verbs</option>
+        <option value="general_vocabulary">
+            General Vocabulary
+        </option>
+    </select>
+
+</div>
+
+<div class="panel" id="dictResult">
+    Search words like hello, water, circuit, festival, study.
+</div>
+
+<div class="dictgrid" id="dictGrid"></div>
+    </section>
+
+    <section id="culture" class="page">
+      <h2>✨ Spanish Cultural Guide</h2>
+      <p>Festivals, history, food, slang, literature and daily traditions.</p>
+      <div class="teacher">
+        <div class="avatar">👨‍🏫</div>
+        <div>
+          <h2>¡Hola! I'm Professor Carlos</h2>
+          <p>Click a culture card below to learn.</p>
+        </div>
+      </div>
+      <div class="grid" id="cultureGrid"></div>
+      <div class="panel" id="cultureInfo">Select a topic to see details.</div>
+    </section>
+
+    <section id="camera" class="page">
+      <h2>📷 Object Learning Demo</h2>
+      <p>Click any object to learn its Spanish name.</p>
+      <div class="grid" id="objectGrid"></div>
+    </section>
+    <section id="diary" class="page">
+      <h2>▦ Learning Diary</h2>
+      <div class="panel"><textarea id="diaryText"
+          placeholder="Example: Hoy estudio español. Yo vivo en India."></textarea><button onclick="saveDiary()">Save
+          Entry</button>
+        <p id="diaryOut"></p>
+      </div>
+    </section>
+  </main>
+  <footer>Created by Students of VIT Chennai under guidance of our teacher Shalini Supriya</footer>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
